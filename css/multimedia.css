@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   multimedia.css — Stylesheet for the Multimedia page of my portfolio site
+   (ITE 170). Controls the layout, colors, animations, and responsive
+   behavior for the header/nav, hero banner, video/photo/audio galleries,
+   tools grid, call-to-action band, footer, and the photo lightbox.
+   ========================================================================== */
+
+    /* ===== SITE-WIDE VARIABLES & RESET ===== */
+
+    /* CSS custom properties (variables) — the site's color palette and a
+       reusable shadow. Used later with var(--name) so colors stay
+       consistent and are easy to change in one place. */
+     :root {
+       --pink: #d69a90;                              /* brand pink */
+       --coral:#e17769 ;                                /* brand coral (hover/links) */
+       --accent: #c76b5e;                              /* main accent color */
+       --accent-dark: #a8594f;                         /* darker accent for hover states */
+       --ink: hsl(6, 52%, 21%);                                 /* near-black text color */
+       --light-bg: #ebdad6;                            /* light gray page background */
+       --white: #ffffff;                               /* plain white */
+       --soft-border: #e0e0e5;                         /* subtle light-gray border color */
+       --card-shadow: 0 18px 45px rgba(0,0,0,0.10);    /* soft drop shadow used on cards/images */
+}
+    /* Reset: remove default browser spacing on every element.
+       box-sizing:border-box makes width include padding + border,
+       which makes layout math predictable. */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    /* Base page styles: system font stack, light gray background,
+       near-black text, comfortable line spacing.
+       overflow-x:hidden prevents accidental sideways scrolling. */
+    body {
+      font-family: "Lato", sans-serif;
+
+  font-weight: 400;
+  
+  font-style: normal;
+
+      background: var(--light-bg);
+
+      color: var(--ink);
+
+      overflow-x: hidden;
+
+      line-height: 1.65;
+    }
+
+    p {
+   font-family: "Lato", sans-serif;
+
+  font-weight: 400;
+  
+  font-style: normal;
+    }
+
+    h1, h2, h3, .brand{
+       font-family: "Literata", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 200;
+}
+    
+    /* Makes in-page anchor links glide smoothly instead of jumping */
+    html { scroll-behavior: smooth; }
+    /* Media never overflows its container; display:block removes the small
+       gap browsers leave under inline images */
+    img, video { max-width:100%; display:block; }
+
+    /* ===== HEADER / DESKTOP NAV ===== */
+
+    /* Fixed top bar: stays pinned while scrolling (position:fixed).
+       backdrop-filter:blur() frosts whatever scrolls behind it (the
+       -webkit- version is for Safari). z-index:1000 keeps it stacked
+       above the page content. Flexbox spreads brand and nav apart. */
+     header {
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      height: 64px;
+
+      background: rgba(233, 188, 172, 0.95);
+
+      backdrop-filter: blur(18px);           /* blurs whatever is behind the header */
+      -webkit-backdrop-filter: blur(18px);   /* same thing, for Safari */
+
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 36px;
+
+      z-index: 1000;
+    }
+
+    /* Site logo text ("YourName") in the top-left corner */
+    .brand {
+      font-weight: 800;
+
+      font-size: 1.40rem;
+
+      letter-spacing: -.01em;
+
+      text-decoration: none;
+
+      color: var(--ink);
+    }
+
+    /* The <span> half of the logo gets the accent color */
+    .brand span {
+      color: var(--accent);
+    }
+
+    /* Row of desktop nav links. margin-left: auto pushes the whole
+       group to the right side of the header. */
+    .desktop-nav {
+      display: flex;
+      gap: 28px;
+      font-size: .95rem;
+      font-weight: 500;
+      margin-left: auto;
+      margin-right: 20px;
+    }
+
+    /* Individual nav links: slightly faded until you interact with them */
+    .desktop-nav a {
+      text-decoration: none;
+      color: #53201a;
+      opacity: .8;
+      transition: opacity .2s, color .2s;
+    }
+
+    /* On hover: full opacity and coral color */
+    .desktop-nav a:hover {
+      opacity: 1;
+      color: var(--coral);
+    }
+
+    /* The link for the page you're currently on: pink and bolder */
+    .desktop-nav a.active {
+      color: var(--coral);
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    /* Pill-shaped call-to-action button style for the header
+       (border-radius: 999px makes fully rounded ends) */
+    .header-cta {
+      display: inline-block;
+
+      padding: 9px 22px;
+
+      border-radius: 999px;
+
+      background: var(--accent);
+
+      color: #fff;
+
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      transition: background .2s, transform .2s;
+    }
+
+    /* Header CTA hover: darker color and a small upward lift */
+    .header-cta:hover {
+      background: var(--accent-dark);
+
+      transform: translateY(-2px);
+    }
+
+    /* Hamburger menu button. display: none hides it on desktop —
+       the 900px media query at the bottom switches it to display: flex
+       on small screens. */
+    .mobile-toggle {
+      display: none;
+
+      width: 38px;
+      height: 38px;
+
+      border-radius: 10px;
+
+      border: 1.5px solid rgba(0,0,0,0.12);
+
+      background: var(--coral);
+
+      cursor: pointer;
+
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+
+      transition: background .2s;
+    }
+
+    /* Light gray tint when hovering the hamburger button */
+    .mobile-toggle:hover {
+      background: var(--accent);
+    }
+
+    /* The three hamburger lines: only ONE <span class="bar"> exists in the
+       HTML — the top and bottom lines are drawn with ::before and ::after
+       pseudo-elements, so no extra markup is needed. */
+    .mobile-toggle .bar,
+    .mobile-toggle .bar::before,
+    .mobile-toggle .bar::after {
+      width: 20px;
+      height: 2px;
+
+      background: var(--ink);
+
+      border-radius: 2px;
+
+      display: block;
+
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* The middle bar is the positioning anchor for the other two */
+    .mobile-toggle .bar {
+      position: relative;
+    }
+
+    /* Top hamburger line: drawn 6px above the middle bar */
+    .mobile-toggle .bar::before {
+      content: "";
+
+      position: absolute;
+      top: -6px;
+      left: 0;
+    }
+
+    /* Bottom hamburger line: drawn 6px below the middle bar */
+    .mobile-toggle .bar::after {
+      content: "";
+
+      position: absolute;
+      top: 6px;
+      left: 0;
+    }
+
+/* ===== MOBILE NAVIGATION DRAWER ===== */
+
+    /* The slide-in menu panel. It's parked OFF-screen (right: -100%) until
+       JavaScript adds the "open" class, then the transition slides it in
+       from the right. Dark frosted-glass look via backdrop-filter. */
+    .mobile-nav {
+      position: fixed;
+
+      top: 0;
+      right: -100%;      /* hidden: pushed completely off the right edge */
+
+      width: 76%;
+      max-width: 300px;
+
+      height: 100vh;     /* full viewport height */
+
+      background: rgba(45, 24, 20, 0.96);
+
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+
+      display: flex;
+      flex-direction: column;
+
+      padding: 80px 28px 40px;
+
+      transition: right .32s ease;   /* animates the slide in/out */
+
+      z-index: 999;
+
+      border-left: 1px solid rgba(43, 17, 14, 0.06);
+    }
+
+    /* When JavaScript adds "open", the drawer slides to right: 0 (visible) */
+    .mobile-nav.open {
+      right: 0;
+    }
+
+    /* Dark see-through layer behind the open drawer. inset: 0 is shorthand
+       for top/right/bottom/left all 0, i.e. cover the whole screen.
+       Hidden until JavaScript adds the "show" class. */
+    .mobile-overlay {
+      display: none;
+
+      position: fixed;
+      inset: 0;
+
+      background: rgba(0,0,0,0.45);
+
+      z-index: 998;   /* below the drawer (999) but above the page content */
+    }
+
+    /* Shown while the mobile menu is open */
+    .mobile-overlay.show {
+      display: block;
+    }
+
+    /* Round "X" close button in the top-right corner of the drawer */
+    .mobile-nav-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;   /* perfect circle */
+
+      background: rgba(255,255,255,0.08);
+
+      border: 1px solid rgba(255,255,255,0.12);
+
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      transition: background .2s;
+    }
+
+    /* Slightly brighter circle on hover */
+    .mobile-nav-close:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Small uppercase "NAVIGATION" label at the top of the drawer */
+    .mobile-nav-label {
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+
+      text-transform: uppercase;
+
+      color: rgba(255,255,255,0.75);
+
+      margin-bottom: 24px;
+    }
+
+    /* Large white menu links inside the drawer, each with a faint divider line */
+    .mobile-nav a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+
+      font-size: 1.5rem;
+
+      font-weight: 700;
+
+      margin-bottom: 6px;
+      padding: 10px 0;
+
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+
+      transition: color .2s, padding-left .2s;
+
+      display: block;
+    }
+
+    /* Hover: link turns pink and nudges right slightly */
+    .mobile-nav a:hover {
+      color: #fff; text-decoration: none; text-underline-offset: 6px;
+      padding-left: 6px;
+    }
+
+    /* Current page's link stays pink */
+    .mobile-nav a.active {
+      color: #fff; text-decoration: underline; text-underline-offset: 6px;
+    }
+
+    /* Wrapper for the "Let's Connect" button. margin-top: auto pushes
+       it all the way to the bottom of the flex-column drawer. */
+    .mobile-nav-cta {
+      margin-top: auto;
+      padding-top: 28px;
+    }
+
+    /* The "Let's Connect" button itself. The !important flags override
+       the general .mobile-nav a link styles above. */
+    .mobile-nav-cta a {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff !important;
+
+      border-radius: 12px;
+      font-size: 1rem !important;
+      border-bottom: none !important;
+      padding-left: 0 !important;
+    }
+
+    /* ===== PAGE HERO (top banner) ===== */
+
+    /* Dark banner at the top of the page. position:relative makes it the
+       anchor for the absolutely-positioned image/overlay layers inside;
+       overflow:hidden clips anything sticking out. */
+    .page-hero {
+      background: #050509;
+      padding: 140px 24px 100px;      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    /* Hero background image. inset:0 is shorthand for
+       top/right/bottom/left all 0, stretching it edge to edge.
+       object-fit:cover fills the space without squishing (crops instead).
+       z-index:0 puts it behind the text; opacity dims it. */
+    .page-hero-media {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      z-index:0;
+      opacity:1;   /* full strength: your picture is the point */
+    }
+
+    /* Alternative hero style (hero-gradient class): animated colorful
+       "aurora" made of three layered radial gradients. The oversized
+       background (200%) slides around via the animation below. */
+    .page-hero.hero-gradient::before {
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 20% 70%, color-mix(in srgb, var(--pink) 55%, transparent), transparent 55%),
+        radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--coral) 50%, transparent), transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(236,72,153,.20), transparent 60%);
+      background-size:200% 200%;
+      animation: mm-aurora 14s ease-in-out infinite alternate;
+      z-index:0;
+    }
+    /* Slowly drifts the gradient blobs from one corner to the other and
+       back (the animation alternates direction) */
+    @keyframes mm-aurora {
+      0%   { background-position:   0% 0%, 100% 100%, 50% 50%; }
+      100% { background-position: 100% 100%,  0%  0%, 50% 50%; }
+    }
+
+    /* Dark gradient overlay laid on top of the hero image/video
+       (z-index:1, above the media at 0 but below the text at 2)
+       so the white text stays readable */
+    .page-hero.hero-image::after,
+    .page-hero.hero-video::after {
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(180deg,
+        rgba(5,5,9,.56) 0%,
+        rgba(5,5,9,.64) 100%);
+      z-index:1;
+    }
+
+    /* Hero text block — z-index:2 keeps it above the image and overlay */
+    .page-hero-content { position:relative; z-index:2; max-width:700px; margin:0 auto; }
+    /* Small pill-shaped label above the title ("Creative Work") */
+    .page-hero-eyebrow {
+      display:inline-block; font-size:.875rem; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:#fff;background: color-mix(in srgb, var(--coral) 14%, transparent);
+      border:1px solid color-mix(in srgb, var(--coral) 30%, transparent); padding:5px 14px; border-radius:999px; margin-bottom:20px;
+    }
+    /* Page title. clamp(min, preferred, max) makes the font size scale
+       with the screen width but never smaller than 2.4rem or bigger
+       than 3.8rem — responsive type without media queries. */
+    .page-hero h1 { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:#fff; line-height:1.1; margin-bottom:16px; }
+    /* Hero intro sentence, slightly transparent white */
+    .page-hero p  { font-size: clamp(1rem, 2.2vw, 1.3rem); color:#fff; max-width:500px; margin:0 auto;margin-top:30px; }
+
+    /* ===== SCROLLING MEDIA STRIP (auto-scrolling filmstrip) =====
+       Not currently used in the HTML, but ready if a filmstrip of
+       thumbnails is added. */
+
+    /* Dark band that hides the moving track's overflow */
+    .scrolling-strip {
+      background: #050509;
+      padding: 28px 0;
+      overflow: hidden;
+      position: relative;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    /* Fade-out gradients on the left and right edges so tiles appear to
+       melt into the background. pointer-events:none lets clicks pass through. */
+    .scrolling-strip::before,
+    .scrolling-strip::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 80px;
+      pointer-events: none; z-index: 2;
+    }
+    .scrolling-strip::before { left: 0;  background: linear-gradient(90deg, #050509, transparent); }
+    .scrolling-strip::after  { right: 0; background: linear-gradient(-90deg, #050509, transparent); }
+
+    /* The row of tiles. width:max-content lets it grow as wide as its
+       tiles; the animation slides it left forever. */
+    .scroll-track {
+      display: flex; gap: 18px; width: max-content;
+      animation: mm-scroll 35s linear infinite;
+    }
+    /* Pause the scrolling when the user hovers over the strip */
+    .scrolling-strip:hover .scroll-track { animation-play-state: paused; }
+
+    /* Moves the track left by half its width. If the tiles are duplicated
+       once, ending at -50% looks identical to the start, creating a
+       seamless infinite loop. */
+    @keyframes mm-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }    }
+
+    /* One tile in the strip: fixed size, rounded, gradient placeholder
+       background. flex-shrink:0 stops flexbox squeezing tiles smaller. */
+    .scroll-tile {
+      width: 240px; height: 160px; border-radius: 16px;
+      overflow: hidden; flex-shrink: 0;
+      background: color-mix(in srgb, var(--pink) 25%, #0c0c12);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.35); font-size: .875rem; text-align: center; padding: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      position: relative;
+      transition: transform .35s ease;
+    }
+    /* Tile grows slightly on hover */
+    .scroll-tile:hover { transform: scale(1.04); }
+    /* Media inside a tile fills it completely (cover = crop, don't squish) */
+    .scroll-tile img,
+    .scroll-tile video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    /* Caption pinned to the bottom of a tile, hidden until hover */
+    .scroll-tile-caption {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 10px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,.75), transparent);
+      color: #fff; font-size: .875rem; font-weight: 500;
+      opacity: 0; transition: opacity .25s;
+    }
+    .scroll-tile:hover .scroll-tile-caption { opacity: 1; }
+
+    /* On phones: smaller tiles and a slightly faster scroll */
+    @media (max-width: 600px) {
+      .scroll-tile { width: 180px; height: 120px; }
+      .scroll-track { animation-duration: 28s; }
+    }
+
+    /* ===== MEDIA TABS =====
+       Styles for a tab bar (Video / Photos / Audio). position:sticky
+       makes it cling just below the 64px fixed header while scrolling.
+       (The current HTML shows all sections at once, but these styles
+       support a tabbed layout.) */
+    .media-tabs {
+      background:var(--white); border-bottom:1px solid var(--soft-border);
+      padding:0 24px; position:sticky; top:64px; z-index:100;
+    }
+    /* Centers the tabs; overflow-x:auto lets them scroll sideways on
+       narrow screens instead of wrapping */
+    .media-tabs-inner {
+      max-width:1180px; margin:0 auto; display:flex; overflow-x:auto; padding-bottom:1px;
+    }
+    /* A single tab button: plain text with an invisible underline that
+       only shows (in pink) on the active tab */
+    .tab-btn {
+      padding:16px 22px; border:none; background:none;
+      font-size:.92rem; font-weight:600; color:#666;
+      cursor:pointer; white-space:nowrap;
+      border-bottom:2px solid transparent; transition:color .2s,border-color .2s;
+    }
+    .tab-btn:hover { color:var(--pink); }
+    .tab-btn.active { color:var(--pink); border-bottom-color:var(--pink); }
+
+    /* Each media section is shown as a normal block (all visible at once) */
+    .media-section { display:block; }
+
+    /* ===== VIDEO / AUDIO SECTION ===== */
+
+    /* Outer padding and background for the video and audio sections */
+    .video-gallery {
+      padding:60px 24px 80px;
+      background:var(--white);
+    }
+
+    /* Section headings: centered column up to 1180px wide */
+    .section-header {
+      max-width:1180px; margin:0 auto 40px;
+    }
+    .section-header h2 { font-size:1.8rem; font-weight:800; margin:6px 0 10px; color:var(--ink) }
+    .section-header p  { font-size:1.02rem; color:var(--ink); max-width:600px; }
+
+    /* Small uppercase pink label above each section title
+       (e.g. "VIDEO WORK") */
+    .section-label {
+      display:block; font-size:.875rem; font-weight:700; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--accent); margin-bottom:4px;
+    }
+
+    /* Wrapper that centers the featured video/audio card */
+    .video-feature {
+      max-width:1180px; margin:0 auto;
+    }
+
+    /* White rounded card holding a video (or audio) plus its description.
+       overflow:hidden keeps the media's corners rounded too. */
+    .video-card {
+      background:var(--white); border-radius:22px;
+      border:1px solid var(--soft-border); overflow:hidden;
+      transition:transform .3s,box-shadow .3s;
+    }
+    /* Card lifts up and gains a shadow on hover */
+    .video-card:hover { transform:translateY(-6px); box-shadow:var(--card-shadow); }
+
+    /* A real video inside the card: aspect-ratio 16/9 reserves a
+       widescreen-shaped box before the video loads; object-fit:cover
+       fills it without stretching */
+    .video-card video {
+      width:100%; aspect-ratio:16/9; object-fit:cover;
+      background:#000; display:block;
+    }
+
+    /* Dark 16:9 box shown where the video will eventually go */
+    .video-placeholder {
+      width:100%; aspect-ratio:16/9; background:color-mix(in srgb, var(--pink) 25%, #0c0c12);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:10px; color:rgba(255,255,255,.4); text-align:center;
+    }
+    /* Dark gradient panel around the audio player, with everything
+       stacked and centered using flexbox */
+    .audio-wrap {
+      padding:48px 28px;
+      background:color-mix(in srgb, var(--coral) 25%, #0c0c12);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    }
+    /* Square cover-art image above the player */
+    .audio-wrap .audio-cover {
+      width:180px; height:180px; object-fit:cover; border-radius:16px;
+      box-shadow:0 12px 30px rgba(0,0,0,.35); display:block;
+    }
+    /* The <audio> control bar, capped at a comfortable width */
+    .audio-wrap audio { width:100%; max-width:560px; display:block; }
+    /* Emoji and helper text inside the video placeholder */
+    .video-placeholder span { font-size:3.5rem; }
+    .video-placeholder p { font-size:.95rem; }
+
+    /* Text area of the card: title and description */
+    .video-card-body { padding:24px 28px 28px; }
+    .video-card-body h3 { font-size:1.5rem; font-weight:700; margin-bottom:8px; color:var(--accent) }
+    .video-card-body p  { font-size:.95rem; color:var(--ink); line-height:1.6; max-width:700px; }
+
+    /* Row of tool badges; flex-wrap lets them wrap onto extra lines */
+    .video-tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+    /* One pill-shaped badge naming a tool (border-radius:999px = fully
+       rounded ends) */
+    .tool-badge {
+      padding:3px 10px; border-radius:999px; font-size:.875rem; font-weight:600;
+      background:var(--light-bg); border:1px solid var(--soft-border); color:var(--ink);
+    }
+
+    /* ===== PHOTO GALLERY ===== */
+
+    /* Outer padding and background for the photography section */
+    .image-gallery {
+      padding:60px 24px 80px;
+      background:var(--light-bg);
+    }
+
+    /* Masonry layout: column-count:3 flows the photos into three vertical
+       columns (like Pinterest), so different-height photos pack neatly */
+    .photo-columns {
+      max-width:1180px; margin:0 auto;
+      column-count:3;
+      column-gap:16px;
+    }
+
+    /* One photo card. break-inside:avoid stops a card being split across
+       two columns. position:relative anchors the caption overlay. */
+    .photo-item {
+      break-inside:avoid;      margin-bottom:16px;
+      border-radius:18px;
+      overflow:hidden;
+      cursor:pointer;
+      position:relative;
+      background:color-mix(in srgb, var(--pink) 25%, #0c0c12);      transition:transform .3s ease, box-shadow .3s ease;
+    }
+    /* Photo card grows slightly and gains a shadow on hover */
+    .photo-item:hover { transform:scale(1.02); box-shadow:var(--card-shadow); }
+
+    /* The photo itself fills the card width */
+    .photo-item img {
+      width:100%; display:block; object-fit:cover;
+      transition:opacity .3s;
+    }
+    /* Caption bar pinned to the bottom of the photo, on a dark fade so
+       white text is readable. Invisible (opacity:0) until hover. */
+    .photo-caption {
+      position:absolute; left:0; right:0; bottom:0;
+      padding:12px 14px 14px;
+      background:linear-gradient(to top, rgba(0,0,0,.75), transparent);
+      color:#fff; font-size:.875rem; font-weight:500;
+      opacity:0; transition:opacity .3s;
+    }
+    .photo-item:hover .photo-caption { opacity:1; }
+
+    /* Gradient box used as a stand-in before real photos are added */
+    .photo-placeholder {
+      height:200px; background:color-mix(in srgb, var(--pink) 25%, #0c0c12);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,.3); font-size:.875rem; text-align:center; padding:16px;
+    }
+
+    /* ===== ANIMATION GALLERY (CSS animation demo cards) =====
+       Styles for a section of small cards that each demonstrate one CSS
+       animation technique. Not in the current HTML, but ready to use. */
+
+    /* Outer padding for the animation section */
+    .animation-gallery {
+      padding:60px 24px 80px; background:var(--light-bg);
+    }
+
+    /* Responsive card grid: auto-fill + minmax makes as many 300px+
+       columns as fit the screen — no media queries needed */
+    .animation-grid {
+      max-width:1180px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px;
+    }
+
+    /* White rounded card holding one animation demo */
+    .animation-card {
+      background:var(--white); border-radius:20px;
+      border:1px solid var(--soft-border); overflow:hidden;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .animation-card:hover { transform:translateY(-6px); box-shadow:var(--card-shadow); }
+
+    /* Dark stage area at the top of each card where the demo plays */
+    .animation-preview {
+      height:200px; background:#050509;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+
+    /* Demo 1: a gradient circle that "breathes" — grows and fades on a loop */
+    .demo-pulse {
+      width:60px; height:60px; border-radius:50%;
+      background:var(--pink);
+      animation:pulse 2s ease-in-out infinite;
+    }
+    /* Scale up to 1.3x and dip opacity at the halfway point, then return */
+    @keyframes pulse {
+      0%, 100% { transform:scale(1); opacity:1; }
+      50%       { transform:scale(1.3); opacity:.7; }
+    }
+
+    /* Demo 2: a ring with one colored side that rotates */
+    .demo-spin {
+      width:70px; height:70px; border-radius:50%;
+      border:6px solid var(--soft-border); border-top-color:var(--pink); box-sizing:border-box;
+      animation:spin 2s linear infinite;
+    }
+    /* One full 360-degree rotation per cycle */
+    @keyframes spin {
+      to { transform:rotate(360deg); }
+    }
+
+    /* Demo 3: a rounded rectangle that floats gently up and down */
+    .demo-float {
+      width:80px; height:56px; border-radius:12px;
+      background:var(--pink);
+      animation:float 3s ease-in-out infinite;
+      box-shadow:0 10px 30px color-mix(in srgb, var(--pink) 50%, transparent);
+    }
+    /* Rise 18px at the midpoint, then settle back down */
+    @keyframes float {
+      0%, 100% { transform:translateY(0); }
+      50%       { transform:translateY(-18px); }
+    }
+
+    /* Demo 4: text with a blinking "typing cursor" (the right border) */
+    .demo-type {
+      font-size:1.4rem; font-weight:700; color:#fff;
+      border-right:3px solid var(--pink);
+      animation:blink .8s step-start infinite;
+      padding-right:4px;
+    }
+    /* Flip the cursor's border color on and off to make it blink */
+    @keyframes blink {
+      0%,100% { border-color:var(--pink); }
+      50%      { border-color:transparent; }
+    }
+
+    /* Text under each animation demo */
+    .animation-card-body { padding:18px 20px 22px; }
+    .animation-card-body h3 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+    .animation-card-body p  { font-size:.875rem; color:#555; line-height:1.5; }
+    /* Small monospace box showing the CSS code behind the demo */
+    .css-snippet {
+      margin-top:10px; padding:8px 12px; border-radius:8px;
+      background:var(--light-bg); font-family:monospace; font-size:.875rem; color:#804070;
+    }
+
+    /*!!!!!!!!!!!!!!*/
+    /* NEW SECTION: OTHER SECTION */
+    /*!!!!!!!!!!!!!!*/
+
+/* AI use: ChatGPT (OpenAI), November 25th, 2026.Prompt: "make it so on multimedia.html under the other-section have a new section of the webpage where it displays a viewable in-link of an interactive chose-your-own-adventure that can be played on the webpage. The chose-your-adventure is accessed with a link from Canva."*/
+
+.other-section {
+  background: var(--light-bg);
+  border-top: 1px solid var(--soft-border);
+  padding: 80px 24px;
+}
+
+.adventure-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.other-section .section-header {
+      max-width:1180px; 
+      margin:0 auto 40px;
+    }
+
+   .other-section .section-header h2 { 
+    font-size:1.8rem; 
+    font-weight:800; 
+    margin:6px 0 10px; 
+    color:var(--ink) }
+
+  .other-section  .section-header p  { 
+    font-size:1.02rem; 
+    color:var(--ink); 
+    max-width:600px; }
+
+.adventure-frame {
+  width: 100%;
+  height: 820px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--soft-border);
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+}
+
+.adventure-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.adventure-fallback {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.adventure-fallback a {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.adventure-fallback a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .other-section {
+    padding: 56px 16px;
+  }
+
+  .adventure-frame {
+    height: 700px;
+    border-radius: 14px;
+  }
+}
+    
+
+    /* ===== TOOLS SECTION ===== */
+
+    /* White band containing the "My multimedia toolkit" grid */
+    .tools-section {
+      background:var(--white);
+      border-top:1px solid var(--soft-border);
+      padding:80px 24px;
+    }
+    .tools-inner { max-width:1180px; margin:0 auto; }
+    .tools-inner h2 { font-size:2rem; font-weight:800; margin:6px 0 36px; }
+
+    /* Responsive grid of tool cards — fits as many 180px+ columns as
+       the screen allows */
+    .tools-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:18px;
+    }
+    /* One tool card: light rounded tile with icon and name centered */
+    .tool-card {
+      background:var(--light-bg); border-radius:18px; padding:24px 18px;
+      border:1px solid var(--soft-border); text-align:center;
+      transition:transform .3s,box-shadow .3s;
+    }
+    /* Card lifts slightly on hover */
+    .tool-card:hover { transform:translateY(-5px); box-shadow:var(--card-shadow); }
+    .tool-icon { font-size:2.2rem; margin-bottom:10px; }
+    .tool-name { font-weight:700; font-size:.95rem; }
+
+    /* ===== CALL-TO-ACTION BAND & FOOTER ===== */
+
+    /* White strip near the bottom inviting visitors to get in touch */
+    .cta-band { background:var(--light-bg); border-top:1px solid var(--soft-border); padding:80px 24px; }
+    /* Text on the left, button on the right; flex-wrap lets them stack
+       on narrow screens */
+    .cta-inner {
+      max-width:1180px; margin:0 auto;
+      display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;
+    }
+    .cta-text h2 { font-size:2rem; font-weight:800; margin-bottom:10px; }
+    .cta-text p  { color:var(--ink); max-width:480px;font-size:1.1rem; }
+    /* pink pill-shaped "Get in Touch" button */
+    .btn-primary {
+      display:inline-block; padding:14px 30px; border-radius:999px;
+      background:var(--accent); color:#fff; text-decoration:none;
+      font-weight:600; font-size:1rem; transition:background .25s,transform .25s;
+    }
+    /* Button darkens and lifts 3px on hover */
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-3px); }
+    /* Black footer bar with small gray copyright text */
+    footer {
+      background: var(--accent-dark);
+
+      color: rgba(255,255,255,0.7);
+
+      text-align: center;
+      padding: 28px 24px;
+      font-size: .875rem;
+    }
+
+    /* Footer links match the faint footer text (no underline) */
+    footer a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+    }
+
+    /* ===== LIGHTBOX (full-screen photo viewer) ===== */
+
+    /* Full-screen dark overlay. display:none hides it until JavaScript
+       adds .open. position:fixed + inset:0 pins it over the whole
+       viewport; z-index:2000 puts it above everything, including the
+       header (1000). */
+    .lightbox {
+      display:none;      position:fixed; inset:0;      background:rgba(0,0,0,.92);
+      z-index:2000;
+      align-items:center; justify-content:center;
+      padding:24px;
+    }
+    /* When open, becomes a flex container that centers the photo */
+    .lightbox.open { display:flex; }
+    /* The enlarged photo: capped at 90% of the viewport, and
+       object-fit:contain shows the whole image without cropping */
+    .lightbox img {
+      max-width:90vw; max-height:90vh;
+      border-radius:16px; object-fit:contain;
+    }
+    /* White X button in the top-right corner */
+    .lightbox-close {
+      position:absolute; top:20px; right:24px;
+      color:#fff; font-size:2rem; cursor:pointer;
+      background:none; border:none; line-height:1;
+      transition:opacity .2s;
+    }
+    .lightbox-close:hover { opacity:.6; }
+    /* Round previous/next buttons. top:50% + translateY(-50%) is the
+       classic trick for vertically centering an absolutely-positioned
+       element. */
+    .lightbox-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:56px; height:56px; border-radius:50%;
+      background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+      color:#fff; font-size:1.7rem; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s;
+      z-index:1;
+    }
+    .lightbox-arrow:hover { background:rgba(255,255,255,.3); }
+    /* Place the arrows on opposite sides of the screen */
+    .lightbox-arrow.prev { left:24px; }
+    .lightbox-arrow.next { right:24px; }
+    /* On phones: smaller arrows moved closer to the screen edges */
+    @media (max-width:600px) {
+      .lightbox-arrow { width:44px; height:44px; font-size:1.3rem; }
+      .lightbox-arrow.prev { left:10px; }
+      .lightbox-arrow.next { right:10px; }
+    }
+    /* Caption pill centered at the bottom of the lightbox.
+       left:50% + translateX(-50%) centers it horizontally. */
+    .lightbox-caption {
+      position:absolute; bottom:24px; left:50%;
+      transform:translateX(-50%);
+      color:rgba(255,255,255,.7); font-size:.9rem;
+      background:rgba(0,0,0,.5); padding:6px 16px; border-radius:999px;
+      white-space:nowrap;
+    }
+
+    /* ===== SCROLL-REVEAL ANIMATION ===== */
+
+    /* Elements start invisible and shifted 40px down; when JavaScript
+       adds .visible (as they scroll into view) they fade and slide up */
+    .fade-up { opacity:0; transform:translateY(40px); transition:opacity .8s ease,transform .8s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+    /* Stagger: 2nd and 3rd fade-up siblings start slightly later for a
+       cascading effect */
+    .fade-up:nth-child(2) { transition-delay:.1s; }
+    .fade-up:nth-child(3) { transition-delay:.2s; }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+    /* Tablets and smaller (900px or less): swap the desktop nav for the
+       hamburger button, drop the photo gallery to 2 columns, and stack
+       the CTA text/button vertically */
+    @media (max-width:600px){
+      .desktop-nav { display:none; }
+      .mobile-toggle { display:flex; }
+      .photo-columns { column-count:2; }
+      .cta-inner { flex-direction:column; text-align:center; }
+       .page-hero { min-height: 420px;}
+    }
+    /* Phones (600px or less): single photo column and a tighter hero */
+    @media(max-width:600px){
+      .photo-columns { column-count:1; }
+      .page-hero { padding:100px 16px 60px; }
+    }
+
+    /* ===== EXTRA POLISH: micro-animations & hover effects ===== */
+
+    /* Gentle 5px up-and-down bob (used on the hero eyebrow below) */
+    @keyframes mm-float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-5px); }
+    }
+    /* Soft pink ring that expands outward and fades, like a radar ping
+       (used on the section-label dot below) */
+    @keyframes mm-pulse-glow {
+      0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pink) 50%, transparent); }
+      50%     { box-shadow: 0 0 0 8px color-mix(in srgb, var(--pink) 0%, transparent); }
+    }
+
+    /* Animated underline for desktop nav links: an ::after bar starts at
+       0 width in the center, then grows to full width on hover.
+       (pink, not coral, for the active page's link.) */
+    .desktop-nav a { position: relative; }
+    .desktop-nav a::after {
+      content: ""; position: absolute; left: 50%; bottom: -4px;
+      width: 0; height: 2px; background: var(--coral);
+      transition: width .3s ease, left .3s ease;
+    }
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after { width: 100%; left: 0; }
+    .desktop-nav a.active::after { background: var(--accent-dark); }
+
+    /* The colored half of the logo shifts pink -> coral on hover */
+    .brand span { transition: color .3s ease; }
+    .brand:hover span { color: var(--coral); }
+
+    /* Adds a small pulsing dot to the left of every section label
+       (padding-left makes room for it; the ::before circle is centered
+       vertically with translateY(-50%)).
+       Note: var(--accent) is not defined in :root, so the dot falls back
+       to being invisible unless --accent is added to the palette. */
+    .section-label { position: relative; padding-left: 16px; }
+    .section-label::before {
+      content: ""; position: absolute; left: 0; top: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); transform: translateY(-50%);
+      animation: mm-pulse-glow 2.2s ease-out infinite;
+    }
+
+    /* The hero's "Creative Work" pill gently floats up and down forever */
+    .page-hero-eyebrow { animation: mm-float 4s ease-in-out infinite; }
+
+    /* Tab buttons get smoother transitions and a tiny lift on hover */
+    .tab-btn {
+      transition: background .25s ease, color .25s ease,
+                  transform .2s ease;
+    }
+    .tab-btn:hover { transform: translateY(-2px); }
+
+    /* Upgraded video-card hover: a springy easing curve
+       (cubic-bezier) instead of the plain one defined earlier */
+    .video-card {
+      transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                  box-shadow .35s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+    /* Icon inside the video placeholder enlarges when the card is hovered */
+    .video-placeholder i,
+    .video-placeholder .play-icon {
+      transition: transform .3s ease;
+    }
+    .video-card:hover .video-placeholder i,
+    .video-card:hover .video-placeholder .play-icon {
+      transform: scale(1.15);
+    }
+
+    /* Photo hover polish: the image zooms in slightly while overflow:hidden
+       keeps the zoom clipped inside the rounded card */
+    .photo-item {
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .photo-item img {
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .photo-item:hover img { transform: scale(1.06); }
+    .photo-item:hover {
+      box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+    }
+    /* Smooths the caption's fade-in defined earlier */
+    .photo-caption {
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    /* Animation and tool cards: hover lift plus a pink-tinted border */
+    .animation-card, .tool-card {
+      transition: transform .3s ease, box-shadow .3s ease,
+                  border-color .3s ease;
+    }
+    .animation-card:hover, .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+      border-color: color-mix(in srgb, var(--pink) 30%, transparent);
+    }
+
+    /* Hamburger bars squeeze narrower when the button is hovered
+       (targets a .bar class — the current HTML uses <span> instead) */
+    .mobile-toggle .bar { transition: transform .3s ease; }
+    .mobile-toggle:hover .bar { transform: scaleX(.7); }
+    /* Mobile menu links start invisible and shifted right... */
+    .mobile-nav a {
+      opacity: 0; transform: translateX(20px);
+      transition: color .2s, padding-left .2s,
+                  opacity .4s ease, transform .4s ease;
+    }
+    /* ...then slide in one after another when the menu opens, each with a
+       slightly longer delay for a staggered entrance */
+    .mobile-nav.open a { opacity: 1; transform: translateX(0); }
+    .mobile-nav.open a:nth-of-type(1) { transition-delay: .10s; }
+    .mobile-nav.open a:nth-of-type(2) { transition-delay: .16s; }
+    .mobile-nav.open a:nth-of-type(3) { transition-delay: .22s; }
+    .mobile-nav.open a:nth-of-type(4) { transition-delay: .28s; }
+    .mobile-nav.open a:nth-of-type(5) { transition-delay: .34s; }
+
+    /* ===== ACCESSIBILITY: REDUCED MOTION ===== */
+
+    /* If the user's device is set to "reduce motion", effectively turn
+       off all animations and transitions (they finish instantly) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+
+    /* Pushes content below the fixed 64px header */
+    .page-main { padding-top:64px; }
+
+  
+
+    /* AI use: ChatGPT (OpenAI), November 30th, 2026.Prompt: "make it so the hero image on the multimedia, projects, and contacts size is the same as shown on the about page."*/
+
+/* ===== ENLARGED PAGE HERO ===== */
+
+.page-hero {
+    height: 600px !important;
+    min-height: 600px !important;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+    .page-hero {
+        height: 520px !important;
+        min-height: 520px !important;
+    }
+}
