@@ -1,0 +1,136 @@
+=== CITATIONS ===
+Keep this file in your capstone folder. Add to it as you go.
+If you borrowed it, cite it. If AI made it, cite it. Not sure? Cite it.
+
+AI-ASSISTED CODE
+----------------
+Tool: ChatGPT
+Prompt:"Make it so the size of the bubbles on the second and third slide on the hero image, matches the first slide."
+Used in: index.css
+Changes: Made the bubbles in the hero image appear more consistently sized and formatted.
+*NO Longer USING
+
+Tool: ChatGPT
+Prompt: "Make it so the bubbles of the page header on the about page match the sizing from the index."
+Used in: about.css
+Changes: Make the bubbles on the about hero position simliarly to the index's hero.
+
+Tool: ChatGPT
+Prompt: "Make it so the hero eyebrow, hero h1, and the hero p align in the center of the hero image or align with each other evenly."
+Used in: projects.css
+Changes: Make the hero eyebrow, hero h1, and hero p align together.
+
+Tool: ChatGPT
+Prompt: "Make it so on multimedia.html under the other-section have a new section of the webpage where it displays a viewable in-link of an interactive chose-your-own-adventure that can be played on the webpage. The chose-your-adventure is accessed with a link from Canva."
+Used in: multimedia.html, multimedia.css
+Changes: Inserts my Canva interactive story in a dedicated section.
+
+Tool: ChatGPT
+Prompt: "Make it so the hero image on the multimedia, projects, and contacts size is the same as shown on the about page."
+Used in: projects.css, multimedia.css, contacts.css
+Changes: Make the hero image larger- alike to the about.html's hero image.
+
+
+
+AI-GENERATED MEDIA
+------------------
+File: hero-1.jpg
+Tool: Canva AI Image Generator
+Prompt:" A field of multicolored tulips with the sun setting at the horizon."
+(USED IN MODULE 4- 3 AI IMAGES) 
+ 
+
+File: hero-2.jpg
+Tool: Canva AI Image Generator
+Prompt:" A close up of a red plaid picnic blanket with a sunhat, an open book, and a picnic basket in the green grass. It is sunny" 
+(USED IN MODULE 4- 3 AI IMAGES)
+
+
+File: hero-3.jpg
+Tool: Canva AI Image Generator
+Prompt: " A message in a bottle that is half-buried at the beach in front of the water. It is nighttime and the sky is clear."
+(USED IN MODULE 4- 3 AI IMAGES)
+
+File: feature-image.jpg
+Tool: Canva AI Image Generator
+Prompt: "mountainous waterfall with cherry blossoms."
+
+File: hero-about.jpg
+Tool: Magnific
+(found in Magnific then edited with Canva- not my own but with free use)
+
+File: hero-projects.jpg
+Tool: Suno
+Prompt: "pop, bright female vocal with clear uplifting delivery and layered chorus harmonies."
+(SCREENSHOT OF SUNO SONG, WHICH WAS CREATED WITH AI)
+
+File: hero-multimedia.jpg
+Tool: Google Gemini, Canva
+Prompt: Appoximately "create an intro with this image"
+(SCREENSHOT OF INTRO IMAGE MADE IN CANVA, BUT CREATED INTO A WORKING INTRO FOR A VIDEO WITH GOOGLE GEMINI)
+
+File: about-hero.jpg
+Tool: Canva AI Image Generator
+Prompt: "a three tiered dessert tower with desserts on it."
+
+File: projects-hero.jpg
+Tool: Canva AI Image Generator
+Prompt: "a desk with office things such as a notebook, pen, and a cup of coffee."
+
+File: multimedia-hero.jpg
+Tool: Canva AI Image Generator
+Prompt: "beautiful fall scenery where there is fall colored trees and a lake."
+
+File: contacts-hero.jpg
+Tool: Canva AI Image Generator
+Prompt: "a table with a pink rotary phone beside a comfortable beige chair."
+
+File: Gallery images on multimedia.html 
+Tool: Canva AI Image Generator 
+|
+V
+Ones that I have yet credited
+Prompt: roughly "a planet that looks like Earth with red and green swirls and a ring of clouds."
+Prompt: rough "a green sea, red sky with an alien UFO in the ocean."
+
+
+MEDIA SOURCES
+-------------
+What it is:
+  File: my-video.mp4
+  Source: Canva
+
+
+  What it is:
+  File: my-song.mp3
+  Source: Suno
+ 
+  What it is:
+  Media: Cosmic Express interactive story ( that I created)
+  Source: Canva
+
+FONTS SOURCES
+-------------
+Font
+  Name: Lato
+  Source:   Google Fonts
+  URL: https://fonts.google.com/specimen/Lato?preview.script=Latn
+  License:  SIL Open Font License
+
+  Font
+  Name: Literata
+  Source:   Google Fonts
+  URL: https://fonts.google.com/specimen/Literata
+  License:  SIL Open Font License
+
+ICON SOURCES
+-------------
+
+Icon set
+  Source:   Phosphor Icons
+  URL:      https://phosphoricons.com
+  License:  MIT
+
+Heart Icon:
+Source: W3 Schools
+URL: https://www.w3schools.com/html/html_symbols.asp

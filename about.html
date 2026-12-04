@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== HEAD: page setup (nothing here is visible on the page itself) ===== -->
+  <!-- charset tells the browser how to read text characters;
+       viewport makes the page scale correctly on phones and tablets -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The text shown in the browser tab and in search results -->
+  <title>About | Kaia Reynolds</title>
+
+  <!-- Links this page to its external stylesheet (all the visual styling) -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/about.css" />
+  <!-- Loads the Phosphor icon library so we can use <i class="ph ..."> icons -->
+  <script defer src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
+</head>
+
+<body>
+
+  <!-- ===== HEADER / NAVBAR: fixed bar across the top of every page ===== -->
+  <!-- Contains the site name (brand), the desktop menu links, and a
+       hamburger button that only appears on small screens -->
+  <header>
+    <!-- Site logo/name; clicking it returns to the home page -->
+    <a class="brand" href="index.html">Kaia&#9829<span>Reynolds</a>
+    <!-- Desktop menu (hidden on phones); "active" highlights the current page -->
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="multimedia.html">Multimedia</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <!-- Hamburger button (phones only); onclick runs the JavaScript function
+         toggleMobileNav() to open/close the slide-in menu below -->
+    <button class="mobile-toggle" aria-label="Open menu" onclick="toggleMobileNav()"><span class="bar"></span></button>
+  </header>
+
+  <!-- ===== MOBILE NAV: slide-in menu panel for small screens ===== -->
+  <!-- Hidden off-screen by default; CSS slides it in when JavaScript adds
+       the "open" class. Each link also closes the menu when tapped. -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html"      onclick="toggleMobileNav()">Home</a>
+    <a href="about.html" class="active" onclick="toggleMobileNav()">About</a>
+    <a href="projects.html"   onclick="toggleMobileNav()">Projects</a>
+    <a href="multimedia.html" onclick="toggleMobileNav()">Multimedia</a>
+    <a href="contact.html"    onclick="toggleMobileNav()">Contact</a>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <!-- padding-top:64px pushes content down so the fixed header doesn't cover it -->
+  <main class="page-main">
+
+    <!-- ===== HERO SECTION: big dark banner at the top of the page ===== -->
+    <!-- Uses a full-width background image with the page title layered on top -->
+    <section class="page-hero hero-image">
+
+      <!-- Decorative background photo that fills the whole hero.
+           alt="" + aria-hidden hide it from screen readers since it is
+           decoration, not content -->
+           <!-- AI use for hero image: Canva AI Image Generator, November 23rd, 2026.Prompt: "A three layered dessert tower with a pink background."-->
+      <img
+        class="page-hero-media"
+        src="images/about-hero.jpg"
+        alt="A three layered dessert tower with a pink background." aria-hidden="true" />
+
+      <!-- The text that sits on top of the hero image -->
+      <div class="page-hero-content">
+        <!-- Small pill-shaped label ("eyebrow") above the main heading -->
+        <span class="page-hero-eyebrow">
+          <i class="ph-fill ph-sparkle" aria-hidden="true"></i>
+          About Me
+        </span>
+        <h1>Hi, I'm Kaia Reynolds </h1>
+        <p>Creative Story-Teller · Curious Multimedia Learner· Compassionate Creator</p>
+
+        <!-- Row of decorative circular icons under the intro text -->
+        <div class="page-hero-icons" aria-hidden="true">
+          <i class="ph ph-headphones" title="Music"></i>
+          <i class="ph ph-video" title="Video"></i>
+          <i class="ph ph-image" title="Images"></i>
+          <i class="ph ph-paint-brush" title="Design"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BIO SECTION: profile photo + "My Story" paragraphs ===== -->
+    <!-- Two-column layout: photo on the left, text on the right
+         (stacks into one column on small screens via CSS) -->
+    <section class="bio-section">
+      <div class="bio-inner">
+
+        <!-- Left column: profile photo inside a gradient frame.
+             "fade-up" makes it animate in when scrolled into view -->
+        <div class="bio-photo fade-up">
+          <div class="bio-photo-frame">
+            <img src="images/headshot.jpg" alt="A picture of Kaia in an Italian restarunt.She has black hair and wearing pink glasses." loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Right column: the written bio -->
+        <div class="bio-text fade-up">
+
+          <!-- Small uppercase label above the heading -->
+          <span class="section-label">My Story</span>
+
+          <h2>Kaia Reynolds</h2>
+
+          <p>
+           I am a twenty two year old born in Long Branch New Jersey and resident of several places, currently living overseas in Germany. Just after graduating high school while living in Virginia, I studied Business Adminstration at NOVA before switching to Information Systems Technology. Though the degree focuses on a variety of IT subjects, the creative aspect- specifically website design and multimedia has became my favorite to learn. 
+          </p>
+          <p>
+           I hope that with the knowledge that I take away from this multimedia class will aid me in finding a creative IT career in the future. I've always loved creating things, such as my own stories or making presentations: Anything that allows me to express myself creatively gives me satisfaction that I put "me" into what I worked on. I hope that I can continue my studies and once I receive my degree, to enter into a career field related to website design or multimedia.
+          </p>
+          <p>
+            As for myself, I am a proud Scorpio that loves reading, writing and playing video games. I am the type of writer who can hardly finish a story because my head is overflowing with new ideas for something different. I also really love baking because it allows me to unlock yet another creative aspect inside me. In conclusion, I am a very creative person who is looking forward to learning how to apply my creativity to the world.
+          </p>
+
+          <!-- "At a glance" card: quick facts, one icon + label + value per row -->
+          <div class="glance">
+            <div class="glance-title">At a glance</div>
+            <div class="glance-row">
+              <i class="ph ph-map-pin" aria-hidden="true"></i>
+              <span class="glance-label">Location</span>
+              <span class="glance-value">Alexandria, VA (NOVA Online)</span>
+            </div>
+            <div class="glance-row">
+              <i class="ph ph-graduation-cap" aria-hidden="true"></i>
+              <span class="glance-label">Program</span>
+              <span class="glance-value"> Information Systems Technology</span>
+            </div>
+            <div class="glance-row">
+              <i class="ph ph-star" aria-hidden="true"></i>
+              <span class="glance-label">Semester</span>
+              <span class="glance-value">Fall 2026</span>
+            </div>
+            <div class="glance-row">
+              <i class="ph ph-lightbulb" aria-hidden="true"></i>
+              <span class="glance-label">Passion</span>
+              <span class="glance-value"> Creative Arts & Media</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION SECTION: vertical timeline of courses/experience ===== -->
+    <!-- Each timeline-item = one entry: a round dot (icon) plus text.
+         "active" dot = current course; "done" dots = completed steps -->
+    <section class="edu-section">
+      <div class="edu-inner">
+        <span class="section-label fade-up">Education</span>
+        <h2 class="fade-up">My learning journey</h2>
+
+        <div class="timeline">
+
+          <!-- Timeline entry 1: the current course (highlighted dot) -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot active"><i class="ph ph-star" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">This semester</div>
+              <h3>ITE 170 — Multimedia Capstone</h3>
+              <p>
+                A capstone focused on multimedia: an original Suno song, a
+                short video, original images, a poster, a midterm exam
+                project, and three Canva Design School certificates.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline entry 2: a completed course or experience (check-mark dot) -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot done"><i class="ph ph-check" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">Earlier</div>
+              <h3>Previous Course or Experience</h3>
+              <p>Previously took website design classes and have a history of using Canva for middle and high school classes.</p>
+            </div>
+          </div>
+
+          <!-- Timeline entry 3: background before NOVA (check-mark dot) -->
+          <div class="timeline-item fade-up">
+            <div class="timeline-dot done"><i class="ph ph-check" aria-hidden="true"></i></div>
+            <div class="timeline-content">
+              <div class="meta">Before NOVA</div>
+              <h3>What brought you to multimedia?</h3>
+              <p>Always having an large imagination for things I create and finding joy in make media content such as presentations visually appealing.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALL-TO-ACTION BAND: invites visitors to the Projects page ===== -->
+    <section class="cta-band">
+      <div class="cta-inner fade-up">
+        <div class="cta-text">
+          <h2>&#9829 Ready to see my work?</h2>
+          <p>See my posters and Canva certificates.</p>
+        </div>
+        <a href="projects.html" class="btn-primary">View Projects <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER: copyright line shown at the bottom of every page ===== -->
+   <footer>
+    <p>© <strong>Kaia Reynolds</strong> · ITE 170 · Multimedia Capstone · NOVA Alexandria (NOVA Online)</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: small scripts that make the page interactive ===== -->
+  <script>
+    // Opens/closes the mobile menu.
+    // Adding or removing the "open" class lets the CSS slide the panel in or out.
+    function toggleMobileNav() {
+      document.getElementById("mobileNav").classList.toggle("open");
+    }
+
+    // Closes the mobile menu if the user clicks anywhere OUTSIDE of it.
+    // "e" is the click event; e.target is the exact element that was clicked.
+    document.addEventListener("click", function(e) {
+      const nav = document.getElementById("mobileNav");           // the slide-in menu
+      const toggle = document.querySelector(".mobile-toggle");    // the hamburger button
+      // If the click was not inside the menu and not on the button, close the menu
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) nav.classList.remove("open");
+    });
+
+    // Scroll animation: an IntersectionObserver "watches" elements and tells us
+    // when they scroll into the visible part of the screen.
+    const observer = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          // When an element becomes visible, add the "visible" class (CSS fades
+          // it in) and stop watching it so the animation only runs once.
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      },
+      // threshold 0.1 = trigger when 10% of the element is visible;
+      // rootMargin -40px = wait until it is 40px above the bottom edge
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    // Find every element with the "fade-up" class and start watching it
+    document.querySelectorAll(".fade-up").forEach(function(el) { observer.observe(el); });
+  </script>
+
+</body>
+</html>
